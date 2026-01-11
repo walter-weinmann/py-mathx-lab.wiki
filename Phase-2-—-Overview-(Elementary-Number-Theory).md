@@ -1,5 +1,3 @@
-# Phase 2 — Overview (Elementary Number Theory)
-
 Phase 2 closes a coherent slice of the repository: reusable number-theory tooling, reproducible experiments, and reports that are explicit about probabilistic claims and finite-range behavior.
 
 **This phase has two groups:**
