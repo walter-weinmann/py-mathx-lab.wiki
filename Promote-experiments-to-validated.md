@@ -24,4 +24,4 @@ Use this checklist when an experiment is ready to move from “draft” to “va
 
 See also:
 - [Output quality rubric](Output-quality-rubric.md)
-- [Experiments gallery](Experiments-gallery.md)
+- [Promote experiments to "validated"](Promote-experiments-to-validated.md)
