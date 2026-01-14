@@ -1,160 +1,126 @@
+# py-mathx-lab Wiki — Home
+
 Welcome to the **py-mathx-lab** project wiki.
 
-This wiki is the “control room” for keeping the repository consistent: experiments, outputs, docs/gallery, and the learning path (easy → hard) that matches the math prerequisites.
+This wiki is the **control room** for keeping the repository consistent:
+- experiments (E###) and their “output contract”
+- docs + gallery hygiene
+- validation workflow (“Check & Refine”)
+- the learning path (easy → hard) that matches math prerequisites
+
+> Rule of thumb: **operational** content lives here (workflows, runbooks, checklists).
+> **Math exposition** lives in `docs/` (Sphinx/MyST, citations, longer background articles).
 
 ---
 
 ## Quick links
 
-- **Experiments gallery** (read-first for results)
-- **Experiment status** (what’s validated / what needs work)
-- **Getting started** (how to run one experiment)
-- **Development** (style, linting, tests, docs build)
-- **API reference** (reusable modules; excludes experiment scripts)
-- **Tags** / **References** (docs hygiene)
+**Read-first (results)**
+- Experiments gallery (read-first): https://github.com/walter-weinmann/py-mathx-lab/tree/main/docs/experiments
+- Docs root: https://github.com/walter-weinmann/py-mathx-lab/tree/main/docs
+- Experiments source modules: https://github.com/walter-weinmann/py-mathx-lab/tree/main/mathxlab/experiments
 
-Phases:
-- [[Phase 1 — Infrastructure & Output Contract]]
-- [[Phase 2 — Overview (Elementary Number Theory)]]
-- [[Phase 2 — Issue Templates (copy/paste)]]
-- [[Phase 3 — Multiplicative Functions & Convolution]]
-- [[Phase 4 — Prime Patterns & Progressions]]
-- [[Phase 5 — Dirichlet Characters & Gauss Sums]]
-- [[Phase 6 — L-functions / Zeta / Zeros]]
+**Workflow**
+- [The “Check & Refine” workflow](The-Check-&-Refine-workflow.md)
+- [Output quality rubric](Output-quality-rubric.md)
+- [Promote experiments to “validated”](Promote-experiments-to-validated.md)
+- [How to work with GitHub issues](How-to-work-with-GitHub-issues.md)
 
-> Tip: Keep the phase pages short and operational; put copy/paste checklists into dedicated “Issue Templates” pages.
+**Setup**
+- [Global setup (do once)](Global-setup-do-once.md)
+- [Development conventions](Development-conventions.md)
+- [Tags / References (docs hygiene)](Tags-and-References-docs-hygiene.md)
 
 ---
 
-## The “Check & Refine” workflow (how we validate experiments)
+## How this repo is organized
 
-For each experiment, confirm four things:
+**Experiments (E###)**
+- Each experiment is a runnable module that produces outputs under `out/e###/`.
+- The goal is reproducible outputs: figures + params snapshots + (optional) report snapshot.
 
-1. **Runs reliably** with default params (CI-safe runtime).
-2. Produces the full artifact contract:
-   - `params.json`
-   - `report.md`
-   - `figures/...`
-   - logs
-3. **Narrative is correct**: what’s shown matches math reality and limitations.
-4. **Presentation is consistent**: figure style, LaTeX labels, Markdown formatting, tags, gallery.
+**Docs**
+- `docs/` is the public documentation surface (MyST/Sphinx).
+- The gallery is the curated entry point for readers.
 
-### Global setup (do once)
-- Maintain a **standard checklist template** applied to every experiment:
-  - runtime (target: ~5–15s by default)
-  - determinism / seed policy
-  - artifact completeness
-  - figure naming conventions
-  - report structure
-  - doc page correctness (tags exist, citations render)
-- Tooling targets:
-  - `make exp-status` (already exists)
-  - optional: `make exp-audit` to run minimal params across a wave and validate outputs
+**Wiki**
+- The wiki is where we keep the “operating system” of the repo: rules, validation pipeline, phase plan, and checklists.
+
+---
+
+## The “Check & Refine” loop (what we do repeatedly)
+
+A typical iteration for an experiment:
+
+1. **Run** the experiment with a stable default parameter set.
+2. **Inspect outputs**: hero image + key figures + params snapshot.
+3. **Fix**:
+   - mathematical clarity (definitions, notation, correct claims)
+   - visualization comparability (axes, sampling grids, normalization)
+   - performance regressions (if relevant)
+4. **Update docs**:
+   - experiment page narrative
+   - references (add/clean citations)
+   - gallery entry (thumbnail + highlights)
+5. **Validate** via Make targets / CI.
+6. **Promote** experiment to “validated” when it meets the rubric.
+
+Details: [The “Check & Refine” workflow](The-Check-&-Refine-workflow.md)
 
 ---
 
 ## Phase roadmap (easy → hard)
 
-The phases are designed to ramp up the required math knowledge in a sensible order.
+Phases are ordered by prerequisite knowledge and by code dependencies.
 
-### Phase 1 — Infrastructure & “pure output” sanity
-**Goal:** ensure the system works before deep math.  
-**Group A:** visualization / toy experiments (minimal theory).  
-Focus: artifact contract, readable figures, short report + caveats.
+- [Phase 2 — Elementary number theory: divisibility, primes, modular arithmetic](Phase-2---Elementary-number-theory.md)
+- [Phase 3 — Multiplicative functions & convolution identities](Phase-3---Multiplicative-functions-and-convolution-identities.md)
+- [Phase 4 — Primes in patterns and progressions](Phase-4---Primes-in-patterns-and-progressions.md)
+- [Phase 5 — Dirichlet characters & Gauss sums](Phase-5---Dirichlet-characters-and-Gauss-sums.md)
+- [Phase 6 — L-functions, zeta, zeros, functional equation](Phase-6---L-functions-zeta-zeros.md)
 
-### Phase 2 — Elementary number theory: divisibility, primes, modular arithmetic
-**Knowledge:** gcd, modular arithmetic, residue classes, basic prime tests.  
-- **Group B:** prime testing & factorization pipelines
-- **Group C:** prime counting and bounds
-
-Use:
-- [[Phase 2 — Overview (Elementary Number Theory)]]
-- [[Phase 2 — Issue Templates (copy/paste)]]
-
-### Phase 3 — Multiplicative functions & convolution identities
-**Knowledge:** multiplicative functions, prime factorization, Dirichlet convolution.  
-**Group D:** φ, μ, τ, σ, ω/Ω, Jordan totients, λ.  
-Focus: verify identities on small n; include mini tables in reports.
-
-Suggested internal difficulty order:
-1. τ, σ (divisor sums)
-2. φ, μ (squarefree filters)
-3. ω/Ω (Erdős–Kac visuals)
-4. Jordan totients
-5. Carmichael λ (most subtle)
-
-### Phase 4 — Primes in patterns and progressions
-**Knowledge:** arithmetic progressions, admissibility, heuristics (careful with claims).  
-- **Group E:** prime gaps, k-tuples, admissibility, pattern searches
-- **Group F:** primes in AP & basic races  
-Focus: mod-obstruction correctness; invariants across residue classes.
-
-### Phase 5 — Dirichlet characters & Gauss sums
-**Knowledge:** characters mod q, orthogonality, conductor/primitive, Gauss sums.  
-- **Group G:** character tables, orthogonality matrices, conductors
-- **Group H:** Gauss sums  
-Focus: correct normalization; default to simpler moduli when needed.
-
-### Phase 6 — L-functions, zeta, zeros, functional equation
-**Knowledge:** Dirichlet L-series, Euler products, critical line numerics.  
-- **Group I:** L-series partial sums and Euler products
-- **Group J:** zeta via eta, Hardy Z scanning, zero-count proxies, functional equation checks  
-Focus: domain-of-validity warnings; numeric stability; sampling vs refinement.
-
-Suggested internal difficulty order:
-1. ζ via η (stability + truncation)
-2. Euler product breakdown demonstrations
-3. Hardy Z scanning (sampling issues)
-4. Zero counting vs RVM (interpretation discipline)
-5. Functional equation residual checks (most subtle)
+If you are working “wave-based” (batching experiments into a consistent pipeline), start here:
+- [Execution plan (waves)](Execution-plan-waves.md)
+- [Strict pipeline per wave](Strict-pipeline-per-wave.md)
 
 ---
 
-## Execution plan (waves)
+## Page types (conventions)
 
-Work in “review waves” so improvements stay coherent:
+To keep the wiki consistent, pages should be one of:
 
-- **Wave 1:** E001–E024 (toy + early primes)
-- **Wave 2:** E025–E051 (patterns + testing/factoring)
-- **Wave 3:** E052–E063 (multiplicative functions + convolution)
-- **Wave 4:** E064–E081 (characters + prime races)
-- **Wave 5:** E082–E093 (zeta / L-function numerics)
-- **Wave 6:** E094–E123 (new block; re-check after fixes)
+- **Workflow / Runbook** (step-by-step, copy/paste friendly)
+- **Policy / Rubric** (what “good” means; acceptance gates)
+- **Plan / Roadmap** (what we do next, ordered)
+- **Templates** (issue templates, checklists)
 
-### Strict pipeline per wave
-1. Run: `make run EXP=...` with defaults
-2. Artifact audit: verify `params.json` / `report.md` / `figures/`
-3. Quick math sanity: 3–5 invariants (small-n checks)
-4. Docs alignment: tags, citations, Markdown formatting hygiene
-5. Gallery check: rebuild docs and confirm no empty tiles
-
-### Promote experiments to “validated”
-Add a tiny status marker in the status page (notes column):
-- `OK` / `OK (slow)` / `needs refactor` / `needs theory note`
+Try to keep pages:
+- operational (do this, then that)
+- short (link out instead of duplicating long docs)
+- stable (avoid time-sensitive notes unless clearly marked)
 
 ---
 
-## Output quality rubric (keep the style consistent)
+## Editing & maintenance (repo-managed wiki)
 
-For each experiment, you should be able to answer in one sentence:
+This repo treats `wiki/` as the **source of truth** for the GitHub Wiki.
 
-- what object is measured,
-- why it matters,
-- what the plot shows,
-- what can mislead.
+- Edit pages under `wiki/` via PRs
+- CI checks links under `wiki/`
+- On merge to `main`, CI publishes `wiki/` to the GitHub Wiki repository
 
-If an experiment can’t be summarized like that, it needs refinement.
+See: `wiki/README.md` (in the repo) for the publishing mechanism.
 
 ---
 
-## How to work with GitHub issues (recommended)
+## Where to put what (fast decision)
 
-For each experiment:
-1. Create one issue: `Phase X: E0xx — <short title>`
-2. Paste the relevant checklist from the phase templates page
-3. Add labels:
-   - `phase-x` + `group-y`
-   - optional `docs`, `perf`
+Put it in the **Wiki** if:
+- it’s operational (how-to, runbook, checklist)
+- it changes frequently
+- it helps you maintain consistency across experiments
 
-Start with: [[Phase 2 — Issue Templates (copy/paste)]]
-
+Put it in **docs/** if:
+- it’s math exposition
+- it needs citations (`{cite:p}`), MyST cross-links (`{doc}`), or Sphinx build validation
+- it’s meant for readers of the documentation site
